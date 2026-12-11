@@ -673,9 +673,10 @@ function App() {
               controls
               playsInline
               preload="metadata"
-              aria-label="VEYLO feature walkthrough with voice-over and Friends and Profile screen demonstrations"
+              aria-label="45-second VEYLO feature walkthrough with voice-over and Friends and Profile screen demonstrations"
+              onTimeUpdate={(event) => { if (event.currentTarget.currentTime >= 45) { event.currentTarget.pause(); event.currentTarget.currentTime = 45; } }}
             >
-              <source src="https://media.base44.com/videos/public/6b146ecc8d3d1a4bd11ee095/3249889c1ec61b9e05481dfd8e6cc087_VEYLO-feature-walkthrough-web.mp4" type="video/mp4" />
+              <source src="https://media.base44.com/videos/public/6b146ecc8d3d1a4bd11ee095/3249889c1ec61b9e05481dfd8e6cc087_VEYLO-feature-walkthrough-web.mp4#t=0,45" type="video/mp4" />
               Your browser does not support embedded video. You can still download the VEYLO walkthrough.
             </video>
             <div className="promo-video-caption">
