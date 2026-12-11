@@ -391,6 +391,7 @@ function App() {
         </button>
         <nav className={menuOpen ? 'nav open' : 'nav'}>
           <button onClick={() => scrollTo('features')}>Features</button>
+          <button onClick={() => scrollTo('your-journey')}>Your journey</button>
           <button onClick={() => scrollTo('get-veylo')}>Android APK</button>
           <button onClick={() => scrollTo('faq')}>FAQ</button>
           {isAdminCandidate && (
@@ -568,6 +569,46 @@ function App() {
         </div>
       </section>
 
+
+      <section className="journey section-wrap" id="your-journey">
+        <div className="journey-heading">
+          <div className="eyebrow"><span className="eyebrow-line" /> YOUR GROWTH, MADE VISIBLE</div>
+          <h2>Meet the person<br />you’re <em>becoming.</em></h2>
+          <p>VEYLO turns the work you put into yourself into a journey you can look back on — and keep building.</p>
+        </div>
+        <div className="journey-showcase">
+          <div className="journey-planet-card">
+            <div className="planet-label"><span className="planet-live-dot" /> YOUR PERSONAL PLANET</div>
+            <div className="planet-visual" aria-hidden="true">
+              <div className="planet-halo" /><div className="planet-orbit planet-orbit-one" /><div className="planet-orbit planet-orbit-two" />
+              <div className="planet-sphere"><span className="planet-continent planet-continent-one" /><span className="planet-continent planet-continent-two" /><span className="planet-shine" /></div>
+              <span className="planet-star planet-star-one">✦</span><span className="planet-star planet-star-two">✧</span><span className="planet-star planet-star-three">·</span>
+            </div>
+            <div className="planet-card-foot"><div><b>A world that reflects your journey.</b><span>Your progress shapes your personal space.</span></div><Sparkles size={19} /></div>
+          </div>
+          <div className="journey-story">
+            <article className="journey-step journey-old">
+              <div className="journey-step-top"><span className="journey-step-number">01</span><span className="journey-step-tag">REFLECT</span></div>
+              <h3>Old Self</h3>
+              <p>See the habits, choices and milestones that brought you here. Your past is a record to learn from — not a label that defines you.</p>
+              <div className="journey-step-line"><span /></div>
+            </article>
+            <article className="journey-step journey-new">
+              <div className="journey-step-top"><span className="journey-step-number">02</span><span className="journey-step-tag">BUILD</span></div>
+              <h3>New Self</h3>
+              <p>Set intentions, show up for your routines and keep moving. Your next chapter is built through the small actions you choose today.</p>
+              <div className="journey-step-line"><span /></div>
+            </article>
+            <article className="journey-step journey-world">
+              <div className="journey-step-top"><span className="journey-step-number">03</span><span className="journey-step-tag">SEE IT GROW</span></div>
+              <h3>Your Planet</h3>
+              <p>A personal visual world connected to your VEYLO identity — a reminder that growth is a journey, not a race against someone else.</p>
+              <div className="journey-step-line"><span /></div>
+            </article>
+          </div>
+        </div>
+        <p className="journey-footnote"><Sparkles size={14} /> Your journey is personal. Progress is about becoming more intentional, one day at a time.</p>
+      </section>
 
       <section className="experience section-wrap" id="experience">
         <div className="experience-copy">

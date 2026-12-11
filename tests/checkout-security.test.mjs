@@ -24,3 +24,12 @@ test('admin overview is read-only until protected management actions exist', () 
   assert.match(app, /Read-only dashboard/);
   assert.match(app, /refund, grant and revoke controls will not appear/);
 });
+
+test('sales page explains Old Self, New Self and personal Planet in a dedicated section', () => {
+  assert.match(app, /id="your-journey"/);
+  assert.match(app, /Your journey/);
+  assert.match(app, /Old Self/);
+  assert.match(app, /New Self/);
+  assert.match(app, /YOUR PERSONAL PLANET/);
+  assert.match(app, /not a label that defines you/);
+});
