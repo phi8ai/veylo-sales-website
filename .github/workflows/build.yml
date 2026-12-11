@@ -1,11 +1,17 @@
-name: Build VEYLO pre-launch website
+name: Build and deploy VEYLO pre-launch website
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,4 +29,24 @@ jobs:
       - name: Audit dependencies for high and critical vulnerabilities
         run: npm audit --audit-level=high
       - name: Build production site
+        env:
+          VITE_SUPABASE_URL: https://wzieaovwtghjyhvrokoc.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_ko6RF9I4XIKauQwPdOs5Gw__a66H89K
         run: npm run build
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
