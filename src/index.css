@@ -1830,3 +1830,52 @@ main {
 .install-brand{display:flex;align-items:center;justify-content:center;gap:11px;font:800 13px Manrope,sans-serif;letter-spacing:.2em;margin-bottom:38px}.install-brand .brand-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#d6ff63;color:#101624;font-size:20px;letter-spacing:-.08em}
 .install-success-mark{width:64px;height:64px;margin:0 auto 23px;border-radius:50%;display:grid;place-items:center;background:rgba(214,255,99,.1);border:1px solid rgba(214,255,99,.36);color:#d6ff63;box-shadow:0 0 45px rgba(214,255,99,.12)}
 .install-card h1{font:800 clamp(36px,7vw,54px)/1.02 Manrope,sans-serif;letter-spacing:-.07em;margin:16px 0}.install-card h1 em{font-style:normal;color:#d6ff63}.install-card>p{font-size:14px;line-height:1.8;color:#adbad0;margin:0 auto 26px;max-width:380px}.install-action{width:100%;justify-content:center;min-height:56px}.install-footnote{display:flex;align-items:center;justify-content:center;gap:8px;color:#d6ff63;font:700 10px Manrope;letter-spacing:.1em;margin-top:22px}.install-help{font-size:11px!important;margin:18px auto 0!important;color:#8f9db5!important}.install-back{margin-top:25px;border:0;background:none;color:#9eabc2;font:700 11px Manrope;letter-spacing:.08em;cursor:pointer}
+
+
+/* VEYLO secure admin dashboard */
+.admin-section { padding-top: 54px; padding-bottom: 100px; }
+.admin-panel { position: relative; overflow: hidden; padding: clamp(22px, 4vw, 46px); border: 1px solid rgba(183,255,114,.22); border-radius: 28px; background: linear-gradient(145deg, rgba(17,35,57,.96), rgba(7,19,41,.98)); box-shadow: 0 30px 100px rgba(0,0,0,.24); }
+.admin-panel::before { content: ''; position: absolute; width: 360px; height: 360px; right: -170px; top: -210px; border-radius: 50%; background: radial-gradient(circle, rgba(183,255,114,.12), transparent 68%); pointer-events: none; }
+.admin-heading { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.admin-heading h2 { margin: 12px 0 8px; font: 800 clamp(30px, 5vw, 48px)/1.05 Manrope,sans-serif; letter-spacing: -.05em; }
+.admin-heading h2 em { color: var(--admin-accent); font-style: normal; }
+.admin-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+.admin-status { display: inline-flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid rgba(255,190,100,.22); border-radius: 99px; color: #ffd39a; background: rgba(255,190,100,.07); font-size: 10px; font-weight: 800; letter-spacing: .12em; white-space: nowrap; }
+.admin-status i,.admin-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffbd70; box-shadow: 0 0 14px currentColor; }
+.admin-status.is-authorized { color: var(--admin-accent); border-color: rgba(183,255,114,.25); background: rgba(183,255,114,.07); }
+.admin-status.is-authorized i,.admin-live-dot { background: var(--admin-accent); }
+.admin-state-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 25px; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: rgba(4,13,29,.55); color: var(--muted); }
+.admin-state-card > svg { color: #ffd39a; }
+.admin-state-card b { color: #f4f6ff; font: 700 18px Manrope,sans-serif; }
+.admin-state-card p { max-width: 700px; margin: 0; font-size: 13px; line-height: 1.75; }
+.admin-state-card code { padding: 2px 5px; border-radius: 5px; color: #d6c3ff; background: rgba(168,121,255,.12); }
+.admin-state-spinner { width: 24px; height: 24px; border: 2px solid rgba(183,255,114,.2); border-top-color: var(--admin-accent); border-radius: 50%; animation: admin-spin .8s linear infinite; }
+@keyframes admin-spin { to { transform: rotate(360deg); } }
+.admin-refresh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 15px; border: 1px solid rgba(183,255,114,.25); border-radius: 10px; color: var(--admin-accent); background: rgba(183,255,114,.07); font-size: 12px; font-weight: 700; transition: background .2s,border-color .2s; }
+.admin-refresh-btn:hover { border-color: rgba(183,255,114,.55); background: rgba(183,255,114,.13); }
+.admin-dashboard-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 25px 0 16px; }
+.admin-dashboard-toolbar > div { display: flex; align-items: center; gap: 9px; color: var(--admin-accent); font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.admin-dashboard-toolbar small { margin-left: 5px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.admin-metrics-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.admin-metric { display: flex; flex-direction: column; gap: 10px; min-height: 132px; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.025); }
+.admin-metric span { color: #9aaac2; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.admin-metric b { color: #f5f7ff; font: 800 clamp(25px,3vw,34px)/1 Manrope,sans-serif; }
+.admin-metric small { color: #7f91ad; font-size: 10px; }
+.admin-orders-panel { margin-top: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(3,12,27,.42); }
+.admin-orders-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.admin-orders-heading h3 { margin: 7px 0 0; color: #f4f6ff; font: 700 21px Manrope,sans-serif; }
+.admin-orders-heading > span { color: var(--muted); font-size: 11px; }
+.admin-orders-table-wrap { overflow-x: auto; }
+.admin-orders-table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+.admin-orders-table th { padding: 11px 12px; color: #8092ad; font-size: 9px; letter-spacing: .12em; }
+.admin-orders-table td { padding: 14px 12px; border-top: 1px solid rgba(190,207,255,.09); color: #dce4f3; font-size: 12px; }
+.order-status { display: inline-flex; padding: 5px 8px; border-radius: 99px; color: #c8d4e8; background: rgba(190,207,255,.09); font-size: 10px; }
+.order-status.status-success,.order-status.status-paid { color: var(--admin-accent); background: rgba(183,255,114,.09); }
+.order-status.status-failed,.order-status.status-close { color: #ffaaaa; background: rgba(255,120,120,.09); }
+.admin-empty-state { padding: 28px 12px; color: #8d9db5; text-align: center; font-size: 12px; }
+.admin-security-note { display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; padding: 16px 18px; border: 1px solid rgba(168,121,255,.18); border-radius: 14px; background: rgba(168,121,255,.045); color: #b9c5d8; }
+.admin-security-note svg { flex: 0 0 auto; margin-top: 2px; color: #c5a8ff; }
+.admin-security-note p { margin: 0; font-size: 11px; line-height: 1.7; }
+@media (max-width: 760px) { .admin-heading { flex-direction: column; } .admin-status { white-space: normal; } .admin-metrics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .admin-panel { border-radius: 21px; } }
+@media (max-width: 440px) { .admin-metrics-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .admin-metric { min-height: 118px; padding: 14px; } .admin-metric small { line-height: 1.4; } .admin-dashboard-toolbar { align-items: flex-start; flex-direction: column; } .admin-orders-panel { padding: 15px; } }
+@media (prefers-reduced-motion: reduce) { .admin-state-spinner { animation: none; } .admin-refresh-btn { transition: none; } }

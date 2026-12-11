@@ -7,3 +7,20 @@ test('checkout, payment verification and entitlement are server mediated', () =>
 test('browser return parameters alone cannot unlock access', () => { const v=app.indexOf('verify-paytm-payment'); const g=app.indexOf("functions.invoke('get-app-access')",v); assert.ok(v>=0 && g>v); assert.match(app.slice(v,g), /verification\?\.verified !== true/); });
 test('sales site has no free-web CTA or hardcoded APK download', () => { assert.doesNotMatch(app, /webAppUrl|Open VEYLO app/); assert.doesNotMatch(app, /https?:\/\/[^\s'\"]+\.apk/i); });
 test('customer-care email is correct', () => { assert.match(app, /v2eylo1@gmail\.com/); });
+
+test('admin identity is only a candidate until the server authorizes it', () => {
+  assert.match(app, /ch4inmay@gmail\.com/);
+  assert.match(app, /functions\.invoke\(['\"]admin-dashboard['\"]/);
+  assert.match(app, /data\?\.authorized === true/);
+  assert.match(app, /const isAdmin = adminStatus === 'authorized'/);
+  assert.doesNotMatch(app, /const isAdmin = Boolean\([\s\S]{0,180}ch4inmay@gmail\.com/);
+});
+test('admin dashboard fails closed when its backend is unavailable or denies access', () => {
+  assert.match(app, /setAdminStatus\('unavailable'\)/);
+  assert.match(app, /setAdminStatus\('denied'\)/);
+  assert.match(app, /No customer or payment data is exposed/);
+});
+test('admin overview is read-only until protected management actions exist', () => {
+  assert.match(app, /Read-only dashboard/);
+  assert.match(app, /refund, grant and revoke controls will not appear/);
+});

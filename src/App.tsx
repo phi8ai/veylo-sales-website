@@ -129,11 +129,16 @@ function App() {
   const [installUrl, setInstallUrl] = useState('');
   const [showInstall, setShowInstall] = useState(false);
   const [paymentCheckStarted, setPaymentCheckStarted] = useState(false);
+  const [adminStatus, setAdminStatus] = useState<'idle' | 'checking' | 'authorized' | 'denied' | 'unavailable'>('idle');
+  const [adminData, setAdminData] = useState<any>(null);
+  const [adminRefresh, setAdminRefresh] = useState(0);
   const configured = Boolean(supabase);
-  const isAdmin = Boolean(
-    user?.email_confirmed_at &&
-    user?.email?.toLowerCase() === 'ch4inmay@gmail.com'
+  // This email is only a UI hint. The admin-dashboard Edge Function must
+  // independently verify the signed-in user before returning any admin data.
+  const isAdminCandidate = Boolean(
+    user?.email_confirmed_at && user?.email?.toLowerCase() === 'ch4inmay@gmail.com'
   );
+  const isAdmin = adminStatus === 'authorized';
 
   useEffect(() => {
     if (!supabase) return;
@@ -145,6 +150,35 @@ function App() {
     );
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!supabase || !isAdminCandidate) {
+      setAdminStatus('idle');
+      setAdminData(null);
+      return;
+    }
+    let cancelled = false;
+    setAdminStatus('checking');
+    setAdminData(null);
+    supabase.functions.invoke('admin-dashboard', { body: { action: 'overview' } })
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error) {
+          setAdminStatus('unavailable');
+          return;
+        }
+        if (data?.authorized === true) {
+          setAdminData(data.dashboard ?? data);
+          setAdminStatus('authorized');
+        } else {
+          setAdminStatus('denied');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setAdminStatus('unavailable');
+      });
+    return () => { cancelled = true; };
+  }, [user?.id, isAdminCandidate, adminRefresh]);
 
   useEffect(() => {
     if (!supabase || !user || paymentCheckStarted) return;
@@ -359,7 +393,7 @@ function App() {
           <button onClick={() => scrollTo('features')}>Features</button>
           <button onClick={() => scrollTo('get-veylo')}>Android APK</button>
           <button onClick={() => scrollTo('faq')}>FAQ</button>
-          {isAdmin && (
+          {isAdminCandidate && (
             <button className="admin-nav-link" onClick={() => scrollTo('admin')}>
               Admin <ShieldCheck size={14} />
             </button>
@@ -680,33 +714,55 @@ function App() {
         </div>
       </section>
 
-      {isAdmin && (
+      {isAdminCandidate && (
         <section className="admin-section section-wrap" id="admin">
           <div className="admin-panel">
             <div className="admin-heading">
               <div>
-                <div className="eyebrow">RESTRICTED AREA</div>
+                <div className="eyebrow">PRIVATE CONTROL ROOM</div>
                 <h2>VEYLO <em>Admin.</em></h2>
-                <p>Signed in as the designated VEYLO administrator.</p>
+                <p>Signed in as {user?.email}. Admin data is released only after server-side authorization.</p>
               </div>
-              <span className="admin-status"><i /> ADMIN IDENTITY RECOGNIZED</span>
+              <div className={`admin-status ${isAdmin ? 'is-authorized' : ''}`}>
+                <i /> {adminStatus === 'checking' ? 'VERIFYING ACCESS' : adminStatus === 'authorized' ? 'ADMIN VERIFIED' : adminStatus === 'denied' ? 'ACCESS DENIED' : adminStatus === 'unavailable' ? 'BACKEND NOT CONNECTED' : 'NOT VERIFIED'}
+              </div>
             </div>
-            <div className="admin-details-grid">
-              <article className="admin-detail-card">
-                <span>ADMIN ACCOUNT</span>
-                <b>ch4inmay@gmail.com</b>
-                <small>Visible only to this verified Google account.</small>
-              </article>
-              <article className="admin-detail-card">
-                <span>CUSTOMER CARE</span>
-                <b>v2eylo1@gmail.com</b>
-                <a href="mailto:v2eylo1@gmail.com">Open customer-care email <ArrowUpRight size={14} /></a>
-              </article>
-            </div>
-            <div className="admin-security-note">
-              <LockKeyhole size={17} />
-              <p>Admin identity is recognized in the website interface. Protected controls, customer records, orders and payment actions must still be authorized by Supabase Edge Functions and database policies before they are enabled here.</p>
-            </div>
+
+            {adminStatus === 'checking' && (
+              <div className="admin-state-card"><div className="admin-state-spinner" /><b>Checking administrator access</b><p>Verifying your signed-in account with the secure backend.</p></div>
+            )}
+            {adminStatus === 'unavailable' && (
+              <div className="admin-state-card admin-state-warning">
+                <LockKeyhole size={25} />
+                <b>Admin backend setup is still required</b>
+                <p>The dashboard is safely locked because the <code>admin-dashboard</code> Supabase Edge Function is not available yet. The email shown here does not grant access by itself. No customer or payment data is exposed.</p>
+                <button className="admin-refresh-btn" onClick={() => setAdminRefresh(v => v + 1)}>Check again <ArrowRight size={15} /></button>
+              </div>
+            )}
+            {adminStatus === 'denied' && (
+              <div className="admin-state-card admin-state-warning"><ShieldCheck size={25} /><b>Administrator access was not approved</b><p>The server did not authorize this account. No admin data has been loaded.</p></div>
+            )}
+            {isAdmin && (
+              <>
+                <div className="admin-dashboard-toolbar">
+                  <div><span className="admin-live-dot" /> SECURE OVERVIEW <small>Read-only dashboard</small></div>
+                  <button className="admin-refresh-btn" onClick={() => setAdminRefresh(v => v + 1)}>Refresh data <ArrowRight size={15} /></button>
+                </div>
+                <div className="admin-metrics-grid">
+                  <article className="admin-metric"><span>PAID ORDERS</span><b>{adminData?.metrics?.paid_orders ?? '—'}</b><small>Confirmed by payment backend</small></article>
+                  <article className="admin-metric"><span>REVENUE</span><b>{typeof adminData?.metrics?.revenue_paise === 'number' ? `₹${(adminData.metrics.revenue_paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}` : '—'}</b><small>Successful payments only</small></article>
+                  <article className="admin-metric"><span>ACTIVE ACCESS</span><b>{adminData?.metrics?.active_entitlements ?? '—'}</b><small>Verified VEYLO accounts</small></article>
+                  <article className="admin-metric"><span>PENDING ORDERS</span><b>{adminData?.metrics?.pending_orders ?? '—'}</b><small>Awaiting final confirmation</small></article>
+                </div>
+                <div className="admin-orders-panel">
+                  <div className="admin-orders-heading"><div><span className="eyebrow">TRANSACTION ACTIVITY</span><h3>Recent orders</h3></div><span>Latest first</span></div>
+                  {Array.isArray(adminData?.recent_orders) && adminData.recent_orders.length > 0 ? (
+                    <div className="admin-orders-table-wrap"><table className="admin-orders-table"><thead><tr><th>ORDER</th><th>ACCOUNT</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th></tr></thead><tbody>{adminData.recent_orders.map((order: any, index: number) => <tr key={order.order_id ?? index}><td>{order.order_id ?? '—'}</td><td>{order.customer_email ?? '—'}</td><td>{typeof order.amount_paise === 'number' ? `₹${(order.amount_paise / 100).toFixed(2)}` : '—'}</td><td><span className={`order-status status-${String(order.status ?? 'unknown').toLowerCase()}`}>{order.status ?? 'Unknown'}</span></td><td>{order.created_at ? new Date(order.created_at).toLocaleDateString('en-IN') : '—'}</td></tr>)}</tbody></table></div>
+                  ) : <div className="admin-empty-state">No order records were returned by the secure dashboard service.</div>}
+                </div>
+                <div className="admin-security-note"><LockKeyhole size={17} /><p>Payment status, customer records and access changes must remain server-authorized. This dashboard is read-only; refund, grant and revoke controls will not appear until their protected backend actions are implemented and tested.</p></div>
+              </>
+            )}
           </div>
         </section>
       )}
