@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type CSSProperties } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Footprints,
@@ -140,19 +140,37 @@ function App() {
 
       <section className="pl-growth" id="growth">
         <div className="pl-growth-intro">
-          <div className="pl-eyebrow">MORE THAN A CHECKLIST</div>
-          <h2>Your growth has<br /><em>a story.</em></h2>
-          <p>The Growth journey gives your progress a place to live — from the person who began to the person you are becoming.</p>
-          <div className="pl-growth-symbol"><div className="growth-ring ring-a" /><div className="growth-ring ring-b" /><div className="growth-spark">✳</div></div>
+          <div className="pl-eyebrow">THE PERSON YOU'RE BECOMING</div>
+          <h2>Everything moves<br /><em>towards you.</em></h2>
+          <p>Seven parts of your journey orbit one destination: the future version of yourself. Explore the memories, decisions and milestones that shape that evolution.</p>
+          <div className="pl-growth-note"><span className="pulse-dot" /> YOUR STORY. YOUR ORBIT. YOUR EVOLUTION.</div>
         </div>
-        <div className="pl-growth-list">
-          {growthFeatures.map(item => (
-            <article className="pl-growth-item" key={item.n}>
-              <span className="pl-growth-number">{item.n}</span>
-              <div><h3>{item.title}</h3><p>{item.copy}</p></div>
-              <ArrowUpRight size={17} />
-            </article>
+        <div className="growth-universe" role="img" aria-label="An animated solar system with Future You at the centre and seven orbiting VEYLO growth features: Old Self, Turning Points, Reflections, New Self, Time Capsule, Unsent Letter and The Evolution.">
+          <div className="growth-nebula nebula-one" />
+          <div className="growth-nebula nebula-two" />
+          <div className="growth-orbit-ring orbit-ring-one" />
+          <div className="growth-orbit-ring orbit-ring-two" />
+          <div className="growth-orbit-ring orbit-ring-three" />
+          <div className="growth-sun">
+            <span className="growth-sun-halo" />
+            <span className="growth-sun-core">V</span>
+            <span className="growth-sun-caption">FUTURE YOU</span>
+            <span className="growth-sun-subtitle">THE NEXT VERSION</span>
+          </div>
+          {growthFeatures.map((item, index) => (
+            <div
+              className="growth-orbiting"
+              key={item.n}
+              style={{ '--angle': `${index * (360 / growthFeatures.length)}deg` } as CSSProperties}
+            >
+              <article className="growth-planet-card" title={item.copy}>
+                <span className="growth-planet-number">{item.n}</span>
+                <span className="growth-planet-dot" />
+                <span className="growth-planet-title">{item.title}</span>
+              </article>
+            </div>
           ))}
+          <div className="growth-universe-caption">SEVEN CHAPTERS · ONE EVOLUTION</div>
         </div>
       </section>
 
