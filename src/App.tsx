@@ -21,6 +21,7 @@ import {
   Zap,
 } from 'lucide-react';
 
+const webAppUrl = 'https://veylo-main-app.ch4inmay.workers.dev';
 const supabaseUrl = 'https://fgbmzuxiecrmhysngrla.supabase.co';
 const supabaseAnonKey = 'sb_publishable_6niEh_k_4uApH7GkSNw9hw_4G91DAIa';
 const supabase: SupabaseClient | null =
@@ -287,8 +288,9 @@ function App() {
           <span>VEYLO</span>
         </button>
         <nav className={menuOpen ? 'nav open' : 'nav'}>
+          <button onClick={() => scrollTo('free-web')}>Free web</button>
           <button onClick={() => scrollTo('features')}>Features</button>
-          <button onClick={() => scrollTo('experience')}>Experience</button>
+          <button onClick={() => scrollTo('get-veylo')}>Android APK</button>
           <button onClick={() => scrollTo('faq')}>FAQ</button>
           {isAdmin && (
             <button className="admin-nav-link" onClick={() => scrollTo('admin')}>
@@ -336,7 +338,7 @@ function App() {
               <span className="play-icon"><Compass size={22} /></span>
               Explore what moves you <ArrowDown size={16} />
             </button>
-            <a className="hero-app-link" href="https://veylo-app-y19zty.v2.appdeploy.ai/" target="_blank" rel="noreferrer">
+            <a className="hero-app-link" href={webAppUrl} target="_blank" rel="noreferrer">
               <span className="play-icon"><ArrowUpRight size={20} /></span>
               Open VEYLO app
             </a>
@@ -469,6 +471,47 @@ function App() {
         </div>
       </section>
 
+
+      <section className="access-options section-wrap" id="free-web">
+        <div className="access-heading">
+          <div className="eyebrow">TWO WAYS TO MOVE FORWARD</div>
+          <h2>Start free. Go <em>further.</em></h2>
+          <p>Use VEYLO on the web for free, or explore the dedicated Android experience.</p>
+        </div>
+        <div className="access-grid">
+          <article className="access-card access-web">
+            <div className="access-card-top"><span>01 / WEB</span><span className="access-status"><i /> FREE TO USE</span></div>
+            <div className="access-symbol web-symbol"><Compass size={30} strokeWidth={1.4} /></div>
+            <h3>Your growth, <em>in your browser.</em></h3>
+            <p>Start building habits, planning focus sessions and keeping your progress together — with no app purchase required.</p>
+            <ul>
+              <li><Check size={15} /> Habits and daily check-ins</li>
+              <li><Check size={15} /> Pomodoro, timer and stopwatch</li>
+              <li><Check size={15} /> Your profile and connected progress</li>
+            </ul>
+            <a className="access-link" href={webAppUrl} target="_blank" rel="noreferrer">Open the free web app <ArrowUpRight size={17} /></a>
+          </article>
+          <article className="access-card access-android">
+            <div className="access-card-top"><span>02 / ANDROID</span><span className="access-status access-status-soon"><i /> APP EDITION</span></div>
+            <div className="apk-preview">
+              <div className="apk-preview-glow" />
+              <div className="apk-preview-phone">
+                <div className="apk-preview-notch" />
+                <div className="apk-preview-brand">V <span>VEYLO</span></div>
+                <div className="apk-preview-kicker">YOUR DAY, IN MOTION</div>
+                <div className="apk-preview-orb"><span>V</span></div>
+                <div className="apk-preview-bars"><i /><i /><i /></div>
+                <div className="apk-preview-bottom"><i /><i /><i /><i /></div>
+              </div>
+              <div className="apk-preview-label"><span className="preview-pulse" /> ANDROID EXPERIENCE</div>
+            </div>
+            <h3>More room to <em>focus.</em></h3>
+            <p>See the dedicated Android app experience and its mobile-first tools. The walkthrough video will be added here.</p>
+            <button className="access-link access-button" onClick={() => scrollTo('get-veylo')}>Explore Android access <ArrowUpRight size={17} /></button>
+          </article>
+        </div>
+      </section>
+
       <section className="experience section-wrap" id="experience">
         <div className="experience-copy">
           <div className="eyebrow">SEE VEYLO IN ACTION</div>
@@ -523,24 +566,12 @@ function App() {
         <p className="video-note">A closer look at the VEYLO experience. Take your time — explore each part before deciding what's next.</p>
 
         <div className="promo-video-intro">
-          <div className="eyebrow">THE VEYLO FILM</div>
-          <h3>See the bigger <em>picture.</em></h3>
-          <p>A short film introducing the VEYLO experience.</p>
-        </div>
-        <div className="promo-video-shell">
-          <video
-            className="promo-video"
-            controls
-            playsInline
-            preload="metadata"
-            aria-label="VEYLO promotional video"
-          >
-            <source src="/resources/veylo-promo.mp4" type="video/mp4" />
-            Your browser does not support HTML video.
-          </video>
-          <div className="promo-video-caption">
-            <span>VEYLO — BECOME BETTER, EVERY DAY.</span>
-            <span>WATCH THE FILM</span>
+          <div className="eyebrow">ANDROID WALKTHROUGH</div>
+          <h3>The app, <em>up close.</em></h3>
+          <p>The VEYLO Android demo video will appear here once the final walkthrough recording is added.</p>
+          <div className="demo-video-placeholder" role="img" aria-label="VEYLO Android walkthrough video coming soon">
+            <div className="demo-play-mark"><span>V</span></div>
+            <div className="demo-placeholder-copy"><b>VEYLO ANDROID</b><span>WALKTHROUGH VIDEO COMING SOON</span></div>
           </div>
         </div>
       </section>
@@ -657,37 +688,6 @@ function App() {
         </section>
       )}
 
-      {isAdmin && (
-        <section className="admin-section section-wrap" id="admin">
-          <div className="admin-panel">
-            <div className="admin-heading">
-              <div>
-                <div className="eyebrow">RESTRICTED AREA</div>
-                <h2>VEYLO <em>Admin.</em></h2>
-                <p>Signed in as the designated VEYLO administrator.</p>
-              </div>
-              <span className="admin-status"><i /> ADMIN IDENTITY RECOGNIZED</span>
-            </div>
-            <div className="admin-details-grid">
-              <article className="admin-detail-card">
-                <span>ADMIN ACCOUNT</span>
-                <b>ch4inmay@gmail.com</b>
-                <small>Visible only to this verified Google account.</small>
-              </article>
-              <article className="admin-detail-card">
-                <span>CUSTOMER CARE</span>
-                <b>v2eylo1@gmail.com</b>
-                <a href="mailto:v2eylo1@gmail.com">Open customer-care email <ArrowUpRight size={14} /></a>
-              </article>
-            </div>
-            <div className="admin-security-note">
-              <LockKeyhole size={17} />
-              <p>Admin identity is recognized in the website interface. Protected controls, customer records, orders and payment actions must still be authorized by Supabase Edge Functions and database policies before they are enabled here.</p>
-            </div>
-          </div>
-        </section>
-      )}
-
       <footer className="footer">
         <div className="footer-top">
           <button className="brand" onClick={() => scrollTo('top')}>
@@ -701,7 +701,6 @@ function App() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} VEYLO. Keep moving forward.</span>
-          <span className="footer-contact">Customer care: <a href="mailto:v2eylo1@gmail.com">v2eylo1@gmail.com</a></span>
           <span className="footer-contact">Customer care: <a href="mailto:v2eylo1@gmail.com">v2eylo1@gmail.com</a></span>
           <span>Movement · Focus · Growth</span>
         </div>
