@@ -1,35 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-test('listed price is a one-time ₹99 and checkout amount is 9900 paise', () => { assert.match(app, /₹99 away/); assert.match(app, /Buy VEYLO — ₹99/); assert.match(app, /amount_paise:\s*9900/); assert.match(app, /ONE-TIME PAYMENT/); });
-test('checkout, payment verification and entitlement are server mediated', () => { assert.match(app, /functions\.invoke\(['\"]create-checkout['\"]/); assert.match(app, /functions\.invoke\([\s\S]*?verify-paytm-payment/); assert.match(app, /verification\?\.verified !== true/); assert.match(app, /functions\.invoke\(['\"]get-app-access['\"]/); assert.match(app, /access\?\.entitled === true/); });
-test('browser return parameters alone cannot unlock access', () => { const v=app.indexOf('verify-paytm-payment'); const g=app.indexOf("functions.invoke('get-app-access')",v); assert.ok(v>=0 && g>v); assert.match(app.slice(v,g), /verification\?\.verified !== true/); });
-test('sales site has no free-web CTA or hardcoded APK download', () => { assert.doesNotMatch(app, /webAppUrl|Open VEYLO app/); assert.doesNotMatch(app, /https?:\/\/[^\s'\"]+\.apk/i); });
-test('customer-care email is correct', () => { assert.match(app, /v2eylo1@gmail\.com/); });
+const styles = await readFile(new URL('../src/prelaunch.css', import.meta.url), 'utf8');
 
-test('admin identity is only a candidate until the server authorizes it', () => {
-  assert.match(app, /ch4inmay@gmail\.com/);
-  assert.match(app, /functions\.invoke\(['\"]admin-dashboard['\"]/);
-  assert.match(app, /data\?\.authorized === true/);
-  assert.match(app, /const isAdmin = adminStatus === 'authorized'/);
-  assert.doesNotMatch(app, /const isAdmin = Boolean\([\s\S]{0,180}ch4inmay@gmail\.com/);
-});
-test('admin dashboard fails closed when its backend is unavailable or denies access', () => {
-  assert.match(app, /setAdminStatus\('unavailable'\)/);
-  assert.match(app, /setAdminStatus\('denied'\)/);
-  assert.match(app, /No customer or payment data is exposed/);
-});
-test('admin overview is read-only until protected management actions exist', () => {
-  assert.match(app, /Read-only dashboard/);
-  assert.match(app, /refund, grant and revoke controls will not appear/);
+test('pre-launch page offers an email reservation and explicit consent', () => {
+  assert.match(app, /Reserve my spot/);
+  assert.match(app, /type="email"/);
+  assert.match(app, /I agree to receive one email when VEYLO launches/);
+  assert.match(app, /consent: true/);
 });
 
-test('sales page explains Old Self, New Self and personal Planet in a dedicated section', () => {
-  assert.match(app, /id="your-journey"/);
-  assert.match(app, /Your journey/);
-  assert.match(app, /Old Self/);
-  assert.match(app, /New Self/);
-  assert.match(app, /YOUR PERSONAL PLANET/);
-  assert.match(app, /not a label that defines you/);
+test('pre-order submission uses the secure Supabase Edge Function', () => {
+  assert.match(app, /functions\.invoke\('preorder-signup'/);
+  assert.match(app, /data\?\.ok !== true/);
+  assert.match(app, /VITE_SUPABASE_URL/);
+  assert.match(app, /VITE_SUPABASE_ANON_KEY/);
+});
+
+test('campaign page has no payment, checkout, Google sign-in or APK download flow', () => {
+  assert.doesNotMatch(app, /Paytm|create-checkout|verify-paytm-payment|get-app-access/i);
+  assert.doesNotMatch(app, /Buy VEYLO|Sign in to buy|\.apk/i);
+  assert.doesNotMatch(app, /signInWithOAuth|Continue with Google/i);
+});
+
+test('all seven Growth journey features are described', () => {
+  for (const feature of ['Old Self', 'Turning Points', 'Reflections', 'New Self', 'Time Capsule', 'Unsent Letter', 'The Evolution']) {
+    assert.ok(app.includes(feature), feature + ' should be present');
+  }
+});
+
+test('the real VEYLO walkthrough video remains embedded', () => {
+  assert.match(app, /VEYLO-feature-walkthrough-web\.mp4/);
+  assert.match(app, /<video controls playsInline/);
+});
+
+test('mobile and reduced-motion styles are included', () => {
+  assert.match(styles, /@media\(max-width:680px\)/);
+  assert.match(styles, /prefers-reduced-motion/);
 });

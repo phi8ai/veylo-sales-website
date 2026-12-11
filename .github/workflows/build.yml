@@ -1,4 +1,4 @@
-name: Build VEYLO sales website
+name: Build VEYLO pre-launch website
 on:
   push:
     branches: [main]
@@ -18,7 +18,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Run checkout and security regression tests
+      - name: Run pre-launch security regression tests
         run: npm test
       - name: Audit dependencies for high and critical vulnerabilities
         run: npm audit --audit-level=high
