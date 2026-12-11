@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  Compass,
   Footprints,
   Gauge,
   LockKeyhole,
@@ -404,10 +405,6 @@ function App() {
               <span className="play-icon"><Compass size={22} /></span>
               Explore what moves you <ArrowDown size={16} />
             </button>
-            <a className="hero-app-link" href={webAppUrl} target="_blank" rel="noreferrer">
-              <span className="play-icon"><ArrowUpRight size={20} /></span>
-              Open VEYLO app
-            </a>
           </div>
           <div className="hero-proof">
             <span>
