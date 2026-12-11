@@ -132,6 +132,14 @@ function App() {
           {features.map(({ icon: Icon, number, title, description }) => (
             <article className="pl-feature-card" key={number}>
               <div className="pl-card-top"><span>{number}</span><Icon size={21} strokeWidth={1.7} /></div>
+              <div className={"pl-feature-motion motion-" + number} aria-hidden="true">
+                {number === '01' && <><div className="route-track"><i /><i /><i /></div><span className="route-runner">●</span><span className="route-pin">⌖</span></>}
+                {number === '02' && <><div className="focus-orbit"><i /><i /></div><div className="focus-core">FOCUS</div><div className="focus-bars"><i /><i /><i /><i /></div></>}
+                {number === '03' && <><div className="habit-stack"><i /><i /><i /></div><div className="habit-check">✓</div><span className="habit-spark">✦</span></>}
+                {number === '04' && <><div className="social-orbit"><i /><i /><i /></div><div className="social-person person-a">●</div><div className="social-person person-b">●</div><div className="social-person person-c">●</div></>}
+                {number === '05' && <><div className="challenge-bars"><i /><i /><i /><i /><i /><i /></div><div className="challenge-medal">★</div><span className="challenge-streak">DAY 07</span></>}
+                {number === '06' && <><div className="mini-growth-orbit orbit-a" /><div className="mini-growth-orbit orbit-b" /><div className="mini-growth-core">V</div><i className="mini-growth-node node-a" /><i className="mini-growth-node node-b" /><i className="mini-growth-node node-c" /></>}
+              </div>
               <h3>{title}</h3><p>{description}</p><div className="pl-card-line" />
             </article>
           ))}
