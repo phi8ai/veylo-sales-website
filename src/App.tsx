@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  Compass,
   Footprints,
   Gauge,
   LockKeyhole,
@@ -21,7 +20,6 @@ import {
   Zap,
 } from 'lucide-react';
 
-const webAppUrl = 'https://veylo-main-app.ch4inmay.workers.dev';
 const supabaseUrl = 'https://fgbmzuxiecrmhysngrla.supabase.co';
 const supabaseAnonKey = 'sb_publishable_6niEh_k_4uApH7GkSNw9hw_4G91DAIa';
 const supabase: SupabaseClient | null =
@@ -31,28 +29,36 @@ const supabase: SupabaseClient | null =
 
 const faqs = [
   [
-    'What do I get for ₹99?',
-    '₹99 is the planned one-time purchase for VEYLO Android app access. Your access is tied to your VEYLO account, not simply to possession of the APK file.',
+    'What is included with VEYLO Android?',
+    'VEYLO brings GPS run tracking, Pomodoro and custom focus tools, habits, progress insights, friends and challenges into one Android app.',
   ],
   [
-    'Can I share the APK with friends?',
-    'The APK file itself can be copied, so no website can promise that it is impossible to share. VEYLO is designed to check account entitlement before unlocking paid app access. A copied file alone should not grant access to another account.',
+    'Is ₹99 a subscription?',
+    'The listed price is a one-time payment for Android app access. It is not a monthly subscription.',
   ],
   [
-    'How do I get the app after paying?',
-    'Sign in with the same Google account you use in VEYLO, complete the secure checkout, and access the download from your account once the payment is verified.',
+    'How does payment work?',
+    'After signing in with Google, you will be sent to Paytm secure checkout. Your order is not marked paid just because the browser returns to this website.',
   ],
   [
-    'Do I need a VEYLO account?',
-    'Yes. Your account connects your purchase, app access and progress. Use the same Google sign-in on the website and in the Android app.',
+    'How is my payment verified?',
+    'VEYLO must confirm the order with Paytm from the server and check the final transaction status, order ID and amount before granting access.',
   ],
   [
-    'What happens if my payment succeeds but access does not appear?',
-    'Your purchase should be verified by the payment provider’s server notification before access is granted. If there is a delay, return to your account and refresh the purchase status.',
+    'What happens after payment succeeds?',
+    'Once Paytm confirms the payment, the website opens your account-linked install page. Tap Install to download the APK.',
   ],
   [
-    'Is my running activity public?',
-    'No. Running activity should be private by default. You choose what to share with friends and what appears on your profile.',
+    'Does the app install automatically?',
+    'No website can silently install an Android app. Tap Install to download the APK, then follow the confirmation prompt shown by Android.',
+  ],
+  [
+    'Can I use the same account on another phone?',
+    'Your purchase is linked to your VEYLO account. Sign in with the same Google account to check your access on another supported Android device.',
+  ],
+  [
+    'Need help with an order or installation?',
+    'Email v2eylo1@gmail.com and include your VEYLO account email and Paytm order reference. Never email passwords, OTPs or payment credentials.',
   ],
 ];
 
@@ -119,6 +125,9 @@ function App() {
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [entitled, setEntitled] = useState(false);
+  const [installUrl, setInstallUrl] = useState('');
+  const [showInstall, setShowInstall] = useState(false);
+  const [paymentCheckStarted, setPaymentCheckStarted] = useState(false);
   const configured = Boolean(supabase);
   const isAdmin = Boolean(
     user?.email_confirmed_at &&
@@ -135,6 +144,41 @@ function App() {
     );
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!supabase || !user || paymentCheckStarted) return;
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('orderId');
+    const paymentReturn = params.get('payment') === 'return' && Boolean(orderId);
+    const installRequested = params.get('page') === 'install';
+    if (!paymentReturn && !installRequested) return;
+
+    setPaymentCheckStarted(true);
+    setBusy(true);
+    const openInstallAfterVerification = async () => {
+      if (paymentReturn && orderId) {
+        const { data: verification, error: verifyError } = await supabase.functions.invoke(
+          'verify-paytm-payment', { body: { order_id: orderId } }
+        );
+        if (verifyError || verification?.verified !== true) {
+          setNotice('Paytm has not confirmed this order yet. No app access has been unlocked. Please wait a moment and check again.');
+          setBusy(false);
+          return;
+        }
+      }
+      const { data: access, error: accessError } = await supabase.functions.invoke('get-app-access');
+      if (!accessError && access?.entitled === true && access?.download_url) {
+        setEntitled(true);
+        setInstallUrl(access.download_url);
+        setShowInstall(true);
+        window.history.replaceState({}, '', `${window.location.pathname}?page=install`);
+      } else {
+        setNotice('We could not find verified VEYLO app access for this account. If you just paid, allow Paytm confirmation to finish and try again.');
+      }
+      setBusy(false);
+    };
+    void openInstallAfterVerification();
+  }, [user, paymentCheckStarted]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -260,7 +304,8 @@ function App() {
     const { data, error } = await supabase.functions.invoke('get-app-access');
     if (!error && data?.entitled === true && data?.download_url) {
       setEntitled(true);
-      window.location.assign(data.download_url);
+      setInstallUrl(data.download_url);
+      setShowInstall(true);
     } else {
       setEntitled(false);
       setNotice(
@@ -275,6 +320,28 @@ function App() {
     setEntitled(false);
   };
 
+  if (showInstall && installUrl) {
+    return (
+      <main className="install-page">
+        <div className="install-orbit install-orbit-one" />
+        <div className="install-orbit install-orbit-two" />
+        <div className="install-card">
+          <div className="install-brand"><span className="brand-mark">V</span><span>VEYLO</span></div>
+          <div className="install-success-mark"><Check size={30} /></div>
+          <div className="eyebrow">PURCHASE VERIFIED</div>
+          <h1>Your next chapter<br /><em>starts here.</em></h1>
+          <p>Your VEYLO Android access is active for this account. Download the app to your Android device to continue.</p>
+          <button className="primary-btn install-action" onClick={() => window.location.assign(installUrl)}>
+            Install VEYLO <ArrowDown size={18} />
+          </button>
+          <div className="install-footnote"><ShieldCheck size={16} /> Secure, account-linked download</div>
+          <p className="install-help">After the download finishes, open the APK and follow Android's installation confirmation.</p>
+          <button className="install-back" onClick={() => { setShowInstall(false); setInstallUrl(''); window.history.replaceState({}, '', window.location.pathname); }}>Back to VEYLO</button>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main>
       <LaunchVisual />
@@ -288,7 +355,6 @@ function App() {
           <span>VEYLO</span>
         </button>
         <nav className={menuOpen ? 'nav open' : 'nav'}>
-          <button onClick={() => scrollTo('free-web')}>Free web</button>
           <button onClick={() => scrollTo('features')}>Features</button>
           <button onClick={() => scrollTo('get-veylo')}>Android APK</button>
           <button onClick={() => scrollTo('faq')}>FAQ</button>
@@ -472,46 +538,6 @@ function App() {
       </section>
 
 
-      <section className="access-options section-wrap" id="free-web">
-        <div className="access-heading">
-          <div className="eyebrow">TWO WAYS TO MOVE FORWARD</div>
-          <h2>Start free. Go <em>further.</em></h2>
-          <p>Use VEYLO on the web for free, or explore the dedicated Android experience.</p>
-        </div>
-        <div className="access-grid">
-          <article className="access-card access-web">
-            <div className="access-card-top"><span>01 / WEB</span><span className="access-status"><i /> FREE TO USE</span></div>
-            <div className="access-symbol web-symbol"><Compass size={30} strokeWidth={1.4} /></div>
-            <h3>Your growth, <em>in your browser.</em></h3>
-            <p>Start building habits, planning focus sessions and keeping your progress together — with no app purchase required.</p>
-            <ul>
-              <li><Check size={15} /> Habits and daily check-ins</li>
-              <li><Check size={15} /> Pomodoro, timer and stopwatch</li>
-              <li><Check size={15} /> Your profile and connected progress</li>
-            </ul>
-            <a className="access-link" href={webAppUrl} target="_blank" rel="noreferrer">Open the free web app <ArrowUpRight size={17} /></a>
-          </article>
-          <article className="access-card access-android">
-            <div className="access-card-top"><span>02 / ANDROID</span><span className="access-status access-status-soon"><i /> APP EDITION</span></div>
-            <div className="apk-preview">
-              <div className="apk-preview-glow" />
-              <div className="apk-preview-phone">
-                <div className="apk-preview-notch" />
-                <div className="apk-preview-brand">V <span>VEYLO</span></div>
-                <div className="apk-preview-kicker">YOUR DAY, IN MOTION</div>
-                <div className="apk-preview-orb"><span>V</span></div>
-                <div className="apk-preview-bars"><i /><i /><i /></div>
-                <div className="apk-preview-bottom"><i /><i /><i /><i /></div>
-              </div>
-              <div className="apk-preview-label"><span className="preview-pulse" /> ANDROID EXPERIENCE</div>
-            </div>
-            <h3>More room to <em>focus.</em></h3>
-            <p>See the dedicated Android app experience and its mobile-first tools. The walkthrough video will be added here.</p>
-            <button className="access-link access-button" onClick={() => scrollTo('get-veylo')}>Explore Android access <ArrowUpRight size={17} /></button>
-          </article>
-        </div>
-      </section>
-
       <section className="experience section-wrap" id="experience">
         <div className="experience-copy">
           <div className="eyebrow">SEE VEYLO IN ACTION</div>
@@ -613,7 +639,7 @@ function App() {
               onClick={user ? buy : signIn}
               disabled={busy}
             >
-              {busy ? 'Please wait…' : user ? 'Continue to purchase' : 'Sign in with Google'} <ArrowRight size={18} />
+              {busy ? 'Please wait…' : user ? 'Buy VEYLO — ₹99' : 'Sign in to buy — ₹99'} <ArrowRight size={18} />
             </button>
             <p>
               <LockKeyhole size={13} /> Sign in securely with your Google account
