@@ -1912,3 +1912,11 @@ main {
 .journey-footnote{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;color:#aebbd0;font-size:11px;margin:27px 0 0;position:relative;z-index:1}.journey-footnote svg{color:#c0aaff;flex:none}
 @media(max-width:760px){.journey{padding-top:85px;padding-bottom:75px}.journey-heading{margin-bottom:35px}.journey-showcase{grid-template-columns:1fr;gap:16px}.journey-planet-card{min-height:475px;padding:21px}.planet-visual{height:320px}.planet-orbit{width:285px;height:96px}.planet-orbit-two{width:310px;height:125px}.journey-step{min-height:0;padding:21px}.journey-footnote{align-items:flex-start;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.journey *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Real VEYLO Android walkthrough player */
+.real-walkthrough-intro { max-width: 900px; }
+.real-walkthrough-shell { position: relative; overflow: hidden; }
+.real-walkthrough-video { display: block; width: min(100%, 420px); max-height: min(78svh, 760px); aspect-ratio: 9 / 16; object-fit: contain; margin: 0 auto; border-radius: 16px; background: #030711; box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+.real-walkthrough-shell .promo-video-caption { max-width: 460px; margin: 0 auto; flex-wrap: wrap; }
+@media (max-width: 700px) { .real-walkthrough-intro { margin-top: 72px; } .real-walkthrough-shell { padding: 8px; } .real-walkthrough-video { width: 100%; max-height: 72svh; border-radius: 12px; } .real-walkthrough-shell .promo-video-caption { font-size: 7px; } }
+@media (prefers-reduced-motion: reduce) { .real-walkthrough-video { scroll-behavior: auto; } }

@@ -663,13 +663,25 @@ function App() {
         </div>
         <p className="video-note">A closer look at the VEYLO experience. Take your time — explore each part before deciding what's next.</p>
 
-        <div className="promo-video-intro">
+        <div className="promo-video-intro real-walkthrough-intro">
           <div className="eyebrow">ANDROID WALKTHROUGH</div>
           <h3>The app, <em>up close.</em></h3>
-          <p>The VEYLO Android demo video will appear here once the final walkthrough recording is added.</p>
-          <div className="demo-video-placeholder" role="img" aria-label="VEYLO Android walkthrough video coming soon">
-            <div className="demo-play-mark"><span>V</span></div>
-            <div className="demo-placeholder-copy"><b>VEYLO ANDROID</b><span>WALKTHROUGH VIDEO COMING SOON</span></div>
+          <p>Hear the VEYLO walkthrough, then see the real Friends and Profile screens — including username discovery and privacy controls.</p>
+          <div className="promo-video-shell real-walkthrough-shell">
+            <video
+              className="real-walkthrough-video"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="VEYLO feature walkthrough with voice-over and Friends and Profile screen demonstrations"
+            >
+              <source src="https://media.base44.com/videos/public/6b146ecc8d3d1a4bd11ee095/3249889c1ec61b9e05481dfd8e6cc087_VEYLO-feature-walkthrough-web.mp4" type="video/mp4" />
+              Your browser does not support embedded video. You can still download the VEYLO walkthrough.
+            </video>
+            <div className="promo-video-caption">
+              <span>VOICE-OVER FEATURE WALKTHROUGH</span>
+              <span>FRIENDS · PROFILE · PRIVACY</span>
+            </div>
           </div>
         </div>
       </section>
