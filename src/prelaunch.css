@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
+/* The pre-launch page uses its own namespace so the retired checkout styles cannot leak into it. */
 :root{font-family:Manrope,system-ui,sans-serif;color:#f5f3fa;background:#08080d;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -71,7 +72,7 @@ a{color:inherit;text-decoration:none}
 .pl-feature-card h3{font-size:17px;margin:35px 0 9px;letter-spacing:-.03em}
 .pl-feature-card p{font-size:12px;line-height:1.8;color:#9691a0;max-width:300px;margin:0}
 .pl-card-line{position:absolute;bottom:0;left:25px;width:38px;height:2px;background:#9879df;opacity:.65}
-.pl-growth{background:linear-gradient(115deg,rgba(72,49,119,.18),rgba(15,13,21,.2) 55%,rgba(112,81,164,.1));border-block:1px solid rgba(255,255,255,.08);padding:108px max(32px,calc((100vw - 1176px)/2);display:grid;grid-template-columns:.85fr 1.15fr;gap:90px}
+.pl-growth{background:linear-gradient(115deg,rgba(72,49,119,.18),rgba(15,13,21,.2) 55%,rgba(112,81,164,.1));border-block:1px solid rgba(255,255,255,.08);padding:108px max(32px,calc((100vw - 1176px)/2));display:grid;grid-template-columns:.85fr 1.15fr;gap:90px}
 .pl-growth-intro{position:relative;min-height:520px}
 .pl-growth-intro>p{max-width:340px;color:#9e99a9;line-height:1.9;font-size:13px;margin-top:25px}
 .pl-growth-symbol{position:absolute;bottom:20px;left:20px;width:240px;height:240px;display:grid;place-items:center}
