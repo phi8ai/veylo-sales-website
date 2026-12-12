@@ -31,6 +31,7 @@ const faqs = [
   ['How much does VEYLO cost?', 'VEYLO is planned as a one-time purchase for ₹99. The final checkout will show the amount before you pay.'],
   ['How can I pay?', 'The website is being prepared for a UPI-only Cashfree checkout. It will open a secure hosted payment page once merchant setup is approved.'],
   ['When will I receive the app?', 'Download access should only be provided after payment is verified and the Android release is ready. Checkout is not active yet.'],
+  ['Is the run tracker always accurate?', 'GPS tracking can vary with your phone’s GPS hardware, satellite signal, and surroundings such as tall buildings or trees. VEYLO also smooths pace readings over a rolling 60-second window to reduce sudden jumps, so updates can lag slightly or differ from other running apps. Treat distance and pace as estimates rather than exact measurements.'],
   ['Will I be charged more than once?', 'The intended price is a one-time ₹99 purchase, not a recurring subscription.'],
 ];
 
