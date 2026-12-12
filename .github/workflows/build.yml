@@ -1,4 +1,4 @@
-name: Build and deploy VEYLO pre-launch website
+name: Build and deploy VEYLO sales website
 on:
   push:
     branches: [main]
@@ -34,7 +34,8 @@ jobs:
       - name: Build production site
         env:
           VITE_SUPABASE_URL: https://wzieaovwtghjyhvrokoc.supabase.co
-          VITE_SUPABASE_ANON_KEY: sb_publishable_ko6RF9I4XIKauQwPdOs5Gw__a66H89K
+          VITE_CASHFREE_PAYMENT_LINK: ${{ secrets.CASHFREE_PAYMENT_LINK }}
+          VITE_SUPABASE_ANON_KEY: sb_publishable_ko2RF9I4XIKauQwPdOs5Gw__a66H8K
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5

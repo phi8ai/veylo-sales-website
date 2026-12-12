@@ -1,17 +1,12 @@
-import { useState, type FormEvent, type CSSProperties } from 'react';
-import { createClient } from '@supabase/supabase-js';
+import { useState, type CSSProperties } from 'react';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Footprints,
-  Heart, LockKeyhole, Menu, Sparkles, Timer, Trophy, Users, X, Zap,
+  LockKeyhole, Menu, Sparkles, Timer, Trophy, Users, X, Zap,
 } from 'lucide-react';
 import './prelaunch.css';
 
 const env = (import.meta as any).env ?? {};
-const supabaseUrl = env.VITE_SUPABASE_URL ?? '';
-const supabaseAnonKey = env.VITE_SUPABASE_ANON_KEY ?? '';
-const supabase = supabaseUrl && supabaseAnonKey
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
+const cashfreePaymentLink = env.VITE_CASHFREE_PAYMENT_LINK ?? '';
 
 const features = [
   { icon: Footprints, number: '01', title: 'Move with purpose', description: 'Record runs, map routes and keep your activity history in one place.' },
@@ -33,18 +28,14 @@ const growthFeatures = [
 ];
 
 const faqs = [
-  ['Is VEYLO available to download right now?', 'Not during this pre-launch campaign. The download and checkout buttons are intentionally disabled until launch.'],
-  ['Does reserving a spot cost anything?', 'No. This is only a request to receive a launch notification. No payment is collected and no purchase is made.'],
-  ['How will I know when VEYLO launches?', 'Use an email address you can access and opt in to the launch update. We will use it to send the VEYLO launch announcement.'],
-  ['What happens to my email address?', 'It is stored in the VEYLO pre-order list and is not shown publicly. The form only asks for your email and permission to send the launch update.'],
+  ['How much does VEYLO cost?', 'VEYLO is planned as a one-time purchase for ₹99. The final checkout will show the amount before you pay.'],
+  ['How can I pay?', 'The website is being prepared for a UPI-only Cashfree checkout. It will open a secure hosted payment page once merchant setup is approved.'],
+  ['When will I receive the app?', 'Download access should only be provided after payment is verified and the Android release is ready. Checkout is not active yet.'],
+  ['Will I be charged more than once?', 'The intended price is a one-time ₹99 purchase, not a recurring subscription.'],
 ];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [honeypot, setHoneypot] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
   const goTo = (id: string) => {
@@ -52,31 +43,12 @@ function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const submitPreorder = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!email.trim() || !consent) return;
-    if (!supabase) {
-      setStatus('error');
-      setMessage('Pre-orders are temporarily unavailable. Please try again soon.');
+  const beginCheckout = () => {
+    if (!cashfreePaymentLink) {
+      setMessage('UPI checkout is not active yet. No payment has been taken.');
       return;
     }
-    setStatus('sending');
-    setMessage('');
-    try {
-      const { data, error } = await supabase.functions.invoke('preorder-signup', {
-        body: { email: email.trim().toLowerCase(), consent: true, website: honeypot },
-      });
-      if (error || data?.ok !== true) {
-        throw new Error(data?.message || error?.message || 'We could not save your spot.');
-      }
-      setStatus('success');
-      setMessage(data.message || 'You are on the VEYLO launch list.');
-      setEmail('');
-      setConsent(false);
-    } catch {
-      setStatus('error');
-      setMessage('We could not save your spot right now. Please check your connection and try again.');
-    }
+    window.location.assign(cashfreePaymentLink);
   };
 
   return (
@@ -93,7 +65,7 @@ function App() {
           <button onClick={() => goTo('walkthrough')}>Walkthrough</button>
           <button onClick={() => goTo('faq')}>FAQ</button>
         </nav>
-        <button className="pl-nav-cta" onClick={() => goTo('preorder')}>Reserve your spot <ArrowUpRight size={16} /></button>
+        <button className="pl-nav-cta" onClick={() => goTo('buy')}>Buy VEYLO · ₹99 <ArrowUpRight size={16} /></button>
         <button className="pl-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(v => !v)}>
           {menuOpen ? <X /> : <Menu />}
         </button>
@@ -105,10 +77,10 @@ function App() {
           <h1>Become better.<br /><em>Every day.</em></h1>
           <p className="pl-lede">One place for movement, focus, habits and the small decisions that move you forward.</p>
           <div className="pl-hero-actions">
-            <button className="pl-button pl-button-primary" onClick={() => goTo('preorder')}>Reserve your launch spot <ArrowRight size={18} /></button>
+            <button className="pl-button pl-button-primary" onClick={() => goTo('buy')}>Get VEYLO — ₹99 <ArrowRight size={18} /></button>
             <button className="pl-button pl-button-quiet" onClick={() => goTo('features')}>Explore VEYLO <ArrowDown size={16} /></button>
           </div>
-          <div className="pl-proof"><span><Check size={15} /> Free to reserve</span><i /><span><LockKeyhole size={14} /> No payment now</span></div>
+          <div className="pl-proof"><span><Check size={15} /> One-time ₹99</span><i /><span><LockKeyhole size={14} /> UPI checkout</span></div>
         </div>
         <div className="pl-hero-art" aria-label="Abstract VEYLO motion graphic">
           <div className="pl-orbit orbit-one" /><div className="pl-orbit orbit-two" /><div className="pl-orbit orbit-three" />
@@ -197,42 +169,24 @@ function App() {
         </div>
       </section>
 
-      <section className="pl-preorder" id="preorder">
+      <section className="pl-preorder" id="buy">
         <div className="pl-preorder-glow" />
         <div className="pl-preorder-copy">
-          <div className="pl-eyebrow">THE NEXT CHAPTER IS ALMOST HERE</div>
-          <h2>Be there<br />from <em>day one.</em></h2>
-          <p>Reserve your launch spot with your email. We’ll send an update when VEYLO is ready.</p>
-          <div className="pl-no-payment"><LockKeyhole size={16} /> No payment. No download yet. Just a launch update.</div>
+          <div className="pl-eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+          <h2>Make your next move<br /><em>count.</em></h2>
+          <p>Movement, focus, habits, challenges and your personal Growth journey — brought together in VEYLO.</p>
+          <div className="pl-no-payment"><LockKeyhole size={16} /> One-time price · ₹99 · No recurring subscription</div>
         </div>
-        <form className="pl-form" onSubmit={submitPreorder}>
-          <div className="pl-form-kicker">EARLY ACCESS NOTIFICATION</div>
-          <label htmlFor="preorder-email">Your email address</label>
-          <input
-            id="preorder-email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="you@gmail.com"
-            value={email}
-            onChange={event => setEmail(event.target.value)}
-            maxLength={254}
-            required
-          />
-          <div className="pl-honeypot" aria-hidden="true">
-            <label htmlFor="website-field">Leave this field empty</label>
-            <input id="website-field" tabIndex={-1} autoComplete="off" value={honeypot} onChange={event => setHoneypot(event.target.value)} />
-          </div>
-          <label className="pl-consent">
-            <input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} required />
-            <span>I agree to receive one email when VEYLO launches.</span>
-          </label>
-          <button className="pl-button pl-button-primary pl-submit" type="submit" disabled={status === 'sending' || !consent}>
-            {status === 'sending' ? 'Saving your spot…' : 'Reserve my spot'} <ArrowRight size={18} />
+        <div className="pl-form pl-purchase-card">
+          <div className="pl-form-kicker">VEYLO / ONE-TIME ACCESS</div>
+          <div className="pl-price">₹99</div>
+          <p className="pl-purchase-description">UPI-only online checkout through Cashfree, once merchant setup is approved.</p>
+          <button className="pl-button pl-button-primary pl-submit" type="button" onClick={beginCheckout}>
+            Continue to UPI payment <ArrowRight size={18} />
           </button>
-          {message && <p className={status === 'success' ? 'pl-form-message success' : 'pl-form-message error'} role="status">{message}</p>}
-          <p className="pl-form-footnote">Your email is kept private and is only used for the VEYLO launch update.</p>
-        </form>
+          {message && <p className="pl-form-message error" role="status">{message}</p>}
+          <p className="pl-form-footnote">Checkout is not active yet. No payment is collected until the approved payment link is connected and the app delivery is ready.</p>
+        </div>
       </section>
 
       <section className="pl-faq" id="faq">

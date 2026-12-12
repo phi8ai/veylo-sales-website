@@ -1,57 +1,39 @@
 [
   {
-    "name": "Explore VEYLO features and motion showcase before purchase",
+    "name": "Explore VEYLO features and review the one-time purchase offer",
     "sanity": true,
     "viewport": "desktop",
     "covers": [
       "landing page navigation",
-      "feature showcase",
-      "animated motion showcase",
-      "purchase CTA deferred below showcase",
-      "launch link from website to VEYLO app"
+      "six feature motion graphics",
+      "seven Growth chapters in the orbital visual",
+      "walkthrough video",
+      "₹99 purchase CTA"
     ],
-    "description": "Verifies visitors can explore product features and the motion showcase before seeing the one-time purchase offer.",
+    "description": "Visitors can review VEYLO features and the one-time ₹99 offer before reaching the purchase section.",
     "steps": [
-      "Open VEYLO landing page",
-      "Use hero exploration action to reach features",
-      "Confirm Open VEYLO app is available in the hero and opens the app in a new tab",
-      "Scroll to the motion showcase",
-      "Continue to the purchase section"
+      "Open the VEYLO sales website",
+      "Explore the hero and feature showcase",
+      "Scroll through the Growth journey and walkthrough",
+      "Continue to the ₹99 purchase section"
     ],
-    "expected": "The hero offers exploration and a separate Open VEYLO app link; the motion showcase and generous spacing still precede the ₹99 purchase offer."
+    "expected": "The ₹99 purchase offer appears after the feature showcase and walkthrough; the pre-launch email registration form is absent."
   },
   {
-    "name": "Keep account access behind verified server entitlement",
-    "viewport": "desktop",
-    "covers": [
-      "authenticated account access",
-      "server-verified entitlement",
-      "protected APK download"
-    ],
-    "description": "Verifies app access redirects only when the server confirms entitlement and returns a download URL.",
-    "steps": [
-      "Sign in with a configured Google account",
-      "Open My app access",
-      "Check the entitlement response before download"
-    ],
-    "expected": "No static APK URL is exposed and only verified entitlements can download."
-  },
-  {
-    "name": "Show admin visibility and customer-care contact on mobile",
+    "name": "Keep UPI checkout disabled until the approved Cashfree link is configured",
+    "sanity": true,
     "viewport": "mobile",
     "covers": [
-      "admin navigation visibility",
-      "verified admin email gate",
-      "customer-care contact visibility",
-      "responsive layout"
+      "UPI checkout CTA",
+      "no payment when link is missing",
+      "no merchant secrets in client bundle"
     ],
-    "description": "Verifies the admin entry is restricted and customer care remains visible in the footer.",
+    "description": "The purchase CTA must not claim payment succeeded or collect money while the hosted merchant payment link is missing.",
     "steps": [
-      "Open signed out",
-      "Sign in with a non-admin account",
-      "Sign in with the designated confirmed admin account",
-      "Scroll to the footer"
+      "Open the purchase section before the payment URL is configured",
+      "Tap Continue to UPI payment",
+      "Confirm the page explains that checkout is not active and no payment was taken"
     ],
-    "expected": "Only the designated confirmed account sees Admin and the footer shows customer-care email."
+    "expected": "No redirect occurs without the configured Cashfree hosted payment URL; no payment or download is granted."
   }
 ]

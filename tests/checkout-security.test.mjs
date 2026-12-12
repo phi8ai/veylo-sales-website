@@ -4,28 +4,31 @@ import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const styles = await readFile(new URL('../src/prelaunch.css', import.meta.url), 'utf8');
+const workflow = await readFile(new URL('../.github/workflows/build.yml', import.meta.url), 'utf8');
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-test('pre-launch page offers an email reservation and explicit consent', () => {
-  assert.match(app, /Reserve my spot/);
-  assert.match(app, /type="email"/);
-  assert.match(app, /I agree to receive one email when VEYLO launches/);
-  assert.match(app, /consent: true/);
+test('sales page presents VEYLO as a ₹99 one-time purchase', () => {
+  assert.match(app, /Buy VEYLO · ₹99/);
+  assert.match(app, /Get VEYLO — ₹99/);
+  assert.match(app, /One-time price · ₹99/);
+  assert.match(html, /one-time price of ₹99/);
+  assert.doesNotMatch(app, /Reserve my spot|Reserve your launch spot|preorder-signup/);
 });
 
-test('pre-order submission uses the secure Supabase Edge Function', () => {
-  assert.match(app, /functions\.invoke\('preorder-signup'/);
-  assert.match(app, /data\?\.ok !== true/);
-  assert.match(app, /VITE_SUPABASE_URL/);
-  assert.match(app, /VITE_SUPABASE_ANON_KEY/);
+test('UPI checkout redirects only when an approved hosted link is configured', () => {
+  assert.match(app, /VITE_CASHFREE_PAYMENT_LINK/);
+  assert.match(app, /if \(!cashfreePaymentLink\)/);
+  assert.match(app, /window\.location\.assign\(cashfreePaymentLink\)/);
+  assert.match(app, /UPI checkout is not active yet\. No payment has been taken\./);
+  assert.match(workflow, /VITE_CASHFREE_PAYMENT_LINK: \$\{\{ secrets\.CASHFREE_PAYMENT_LINK \}\}/);
 });
 
-test('campaign page has no payment, checkout, Google sign-in or APK download flow', () => {
-  assert.doesNotMatch(app, /Paytm|create-checkout|verify-paytm-payment|get-app-access/i);
-  assert.doesNotMatch(app, /Buy VEYLO|Sign in to buy|\.apk/i);
-  assert.doesNotMatch(app, /signInWithOAuth|Continue with Google/i);
+test('merchant credentials are never embedded in client code', () => {
+  assert.doesNotMatch(app, /CASHFREE_APP_ID|CASHFREE_SECRET_KEY|x-client-secret/i);
+  assert.doesNotMatch(workflow, /CASHFREE_APP_ID|CASHFREE_SECRET_KEY|x-client-secret/i);
 });
 
-test('all seven Growth journey features are described', () => {
+test('all seven Growth journey features remain described', () => {
   for (const feature of ['Old Self', 'Turning Points', 'Reflections', 'New Self', 'Time Capsule', 'Unsent Letter', 'The Evolution']) {
     assert.ok(app.includes(feature), feature + ' should be present');
   }
