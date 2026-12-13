@@ -9,7 +9,7 @@ const env = (import.meta as any).env ?? {};
 const cashfreePaymentLink = env.VITE_CASHFREE_PAYMENT_LINK ?? '';
 
 const features = [
-  { icon: Footprints, number: '01', title: 'Move with purpose', description: 'Record runs, map routes and keep your activity history in one place.' },
+  { icon: Footprints, number: '01', title: 'Move with purpose', description: 'Record runs, map routes and share story-ready cards with your distance, time, pace and route.' },
   { icon: Timer, number: '02', title: 'Protect your focus', description: 'Pomodoro, custom countdowns, stopwatch and daily focus goals.' },
   { icon: Zap, number: '03', title: 'Build better habits', description: 'Set daily tasks, build routines and see the consistency behind your progress.' },
   { icon: Users, number: '04', title: 'Grow together', description: 'Create your profile, find friends by username, share posts and compare progress.' },
@@ -58,9 +58,10 @@ function App() {
       <div className="ambient ambient-b" />
       <header className="pl-header">
         <a className="pl-brand" href="#top" aria-label="VEYLO home">
-          <span className="pl-mark">V</span><span>VEYLO</span>
+          <img className="pl-mark" src="./veylo-mark.svg" alt="" /><span>VEYLO</span>
         </a>
         <nav className={menuOpen ? 'pl-nav is-open' : 'pl-nav'} aria-label="Main navigation">
+          <button onClick={() => goTo('about')}>About VEYLO</button>
           <button onClick={() => goTo('features')}>Features</button>
           <button onClick={() => goTo('growth')}>Growth journey</button>
           <button onClick={() => goTo('walkthrough')}>Walkthrough</button>
@@ -94,6 +95,17 @@ function App() {
 
       <section className="pl-marquee" aria-label="VEYLO values">
         <div>MOVE WITH INTENTION <b>✳</b> MAKE TIME COUNT <b>✳</b> BUILD YOUR MOMENTUM <b>✳</b> BECOME BETTER, EVERY DAY <b>✳</b></div>
+      </section>
+
+
+      <section className="pl-about" id="about">
+        <div className="pl-about-mark"><img src="./veylo-mark.svg" alt="VEYLO mark" /></div>
+        <div className="pl-about-copy">
+          <div className="pl-eyebrow">WHAT IS VEYLO?</div>
+          <h2>One space to <em>move forward.</em></h2>
+          <p>VEYLO is a personal growth companion that brings movement, focus and everyday habits into one connected place. Track runs and routes, share your activity story, use focus timers, build routines, take on challenges with friends and reflect on how far you have come.</p>
+          <div className="pl-about-tags"><span>MOVE</span><span>FOCUS</span><span>BUILD HABITS</span><span>GROW TOGETHER</span></div>
+        </div>
       </section>
 
       <section className="pl-section" id="features">
@@ -203,7 +215,7 @@ function App() {
 
       <footer className="pl-footer">
         <div className="pl-footer-top">
-          <a className="pl-brand" href="#top"><span className="pl-mark">V</span><span>VEYLO</span></a>
+          <a className="pl-brand" href="#top"><img className="pl-mark" src="./veylo-mark.svg" alt="" /><span>VEYLO</span></a>
           <span>Become better, every day.</span>
           <button onClick={() => goTo('top')}>BACK TO TOP ↑</button>
         </div>
