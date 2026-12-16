@@ -5,8 +5,7 @@ import {
 } from 'lucide-react';
 import './prelaunch.css';
 
-const env = (import.meta as any).env ?? {};
-const cashfreePaymentLink = env.VITE_CASHFREE_PAYMENT_LINK ?? '';
+const apkDownloadUrl = 'https://backend.composio.dev/api/v3/sl/-J91l_EfTi';
 
 const features = [
   { icon: Footprints, number: '01', title: 'Move with purpose', description: 'Record runs, map routes and share story-ready cards with your distance, time, pace and route.' },
@@ -28,28 +27,19 @@ const growthFeatures = [
 ];
 
 const faqs = [
-  ['How much does VEYLO cost?', 'VEYLO is planned as a one-time purchase for ₹99. The final checkout will show the amount before you pay.'],
-  ['How can I pay?', 'The website is being prepared for a UPI-only Cashfree checkout. It will open a secure hosted payment page once merchant setup is approved.'],
-  ['When will I receive the app?', 'Download access should only be provided after payment is verified and the Android release is ready. Checkout is not active yet.'],
-  ['Is the run tracker always accurate?', 'GPS tracking can vary with your phone’s GPS hardware, satellite signal, and surroundings such as tall buildings or trees. VEYLO also smooths pace readings over a rolling 60-second window to reduce sudden jumps, so updates can lag slightly or differ from other running apps. Treat distance and pace as estimates rather than exact measurements.'],
-  ['Will I be charged more than once?', 'The intended price is a one-time ₹99 purchase, not a recurring subscription.'],
+  ['Is VEYLO free?', 'Yes. VEYLO is free to download and use. The website may show clearly labelled ads to help support the project.'],
+  ['How do I install VEYLO?', 'Tap Install VEYLO on this page, download the Android APK, then open it and follow your phone’s installation prompt.'],
+  ['Can I share my runs?', 'Yes. VEYLO run records can be shared as activity cards showing your distance, duration, pace and route when route data is available.'],
+  ['Does VEYLO work on iPhone?', 'This download is an Android APK. It cannot be installed on iPhone.'],
+  ['Is GPS always exact?', 'GPS accuracy depends on your phone, signal and surroundings. Treat distance and pace as estimates rather than exact measurements.'],
 ];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [message, setMessage] = useState('');
 
   const goTo = (id: string) => {
     setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const beginCheckout = () => {
-    if (!cashfreePaymentLink) {
-      setMessage('UPI checkout is not active yet. No payment has been taken.');
-      return;
-    }
-    window.location.assign(cashfreePaymentLink);
   };
 
   return (
@@ -67,7 +57,7 @@ function App() {
           <button onClick={() => goTo('walkthrough')}>Walkthrough</button>
           <button onClick={() => goTo('faq')}>FAQ</button>
         </nav>
-        <button className="pl-nav-cta" onClick={() => goTo('buy')}>Buy VEYLO · ₹99 <ArrowUpRight size={16} /></button>
+        <button className="pl-nav-cta" onClick={() => goTo('install')}>Install VEYLO <ArrowUpRight size={16} /></button>
         <button className="pl-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(v => !v)}>
           {menuOpen ? <X /> : <Menu />}
         </button>
@@ -79,10 +69,10 @@ function App() {
           <h1>Become better.<br /><em>Every day.</em></h1>
           <p className="pl-lede">One place for movement, focus, habits and the small decisions that move you forward.</p>
           <div className="pl-hero-actions">
-            <button className="pl-button pl-button-primary" onClick={() => goTo('buy')}>Get VEYLO — ₹99 <ArrowRight size={18} /></button>
+            <button className="pl-button pl-button-primary" onClick={() => goTo('install')}>Install VEYLO — Free <ArrowRight size={18} /></button>
             <button className="pl-button pl-button-quiet" onClick={() => goTo('features')}>Explore VEYLO <ArrowDown size={16} /></button>
           </div>
-          <div className="pl-proof"><span><Check size={15} /> One-time ₹99</span><i /><span><LockKeyhole size={14} /> UPI checkout</span></div>
+          <div className="pl-proof"><span><Check size={15} /> Free to use</span><i /><span><LockKeyhole size={14} /> Android APK</span></div>
         </div>
         <div className="pl-hero-art" aria-label="Abstract VEYLO motion graphic">
           <div className="pl-orbit orbit-one" /><div className="pl-orbit orbit-two" /><div className="pl-orbit orbit-three" />
@@ -182,23 +172,22 @@ function App() {
         </div>
       </section>
 
-      <section className="pl-preorder" id="buy">
+      <section className="pl-preorder" id="install">
         <div className="pl-preorder-glow" />
         <div className="pl-preorder-copy">
           <div className="pl-eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
-          <h2>Make your next move<br /><em>count.</em></h2>
-          <p>Movement, focus, habits, challenges and your personal Growth journey — brought together in VEYLO.</p>
-          <div className="pl-no-payment"><LockKeyhole size={16} /> One-time price · ₹99 · No recurring subscription</div>
+          <h2>Your next move<br /><em>starts free.</em></h2>
+          <p>Move, focus, build habits and grow with friends. Download VEYLO for Android and start building momentum — no purchase required.</p>
+          <div className="pl-no-payment"><Check size={16} /> Free to download · Free to use</div>
         </div>
         <div className="pl-form pl-purchase-card">
-          <div className="pl-form-kicker">VEYLO / ONE-TIME ACCESS</div>
-          <div className="pl-price">₹99</div>
-          <p className="pl-purchase-description">UPI-only online checkout through Cashfree, once merchant setup is approved.</p>
-          <button className="pl-button pl-button-primary pl-submit" type="button" onClick={beginCheckout}>
-            Continue to UPI payment <ArrowRight size={18} />
-          </button>
-          {message && <p className="pl-form-message error" role="status">{message}</p>}
-          <p className="pl-form-footnote">Checkout is not active yet. No payment is collected until the approved payment link is connected and the app delivery is ready.</p>
+          <div className="pl-form-kicker">VEYLO / ANDROID</div>
+          <div className="pl-price">FREE</div>
+          <p className="pl-purchase-description">The Android app is available as a direct APK download from this page.</p>
+          <a className="pl-button pl-button-primary pl-submit" href={apkDownloadUrl} download="VEYLO.apk">
+            Install VEYLO <ArrowRight size={18} />
+          </a>
+          <p className="pl-form-footnote">Android only. This is an early test build. After downloading, open the APK and follow Android’s installation prompt.</p>
         </div>
       </section>
 
@@ -221,8 +210,8 @@ function App() {
         </div>
         <div className="pl-footer-bottom">
           <span>© {new Date().getFullYear()} VEYLO. Keep moving forward.</span>
-          <a href="mailto:v2eylo1@gmail.com">Customer care: v2eylo1@gmail.com</a>
-          <span>Movement · Focus · Growth</span>
+          <div className="pl-footer-contacts"><a href="mailto:v1eylo2@gmail.com">v1eylo2@gmail.com</a><a href="mailto:after.pxel@gmail.com">after.pxel@gmail.com</a></div>
+          <span>Built by team after.pxel · Need a project? We build websites and launch apps.</span>
         </div>
       </footer>
     </main>
