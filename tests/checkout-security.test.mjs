@@ -7,12 +7,14 @@ const styles = await readFile(new URL('../src/prelaunch.css', import.meta.url), 
 const workflow = await readFile(new URL('../.github/workflows/build.yml', import.meta.url), 'utf8');
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-test('sales page offers VEYLO for a one-time ₹99 purchase', () => {
-  assert.match(app, /Buy VEYLO[^\n]*₹99/);
-  assert.match(app, /Get VEYLO[^\n]*₹99/);
-  assert.match(app, /One-time price · ₹99 · No recurring subscription/);
-  assert.match(app, /id="buy"/);
-  assert.match(html, /one-time price of ₹99/);
+test('sales page offers a free Android APK install', () => {
+  assert.match(app, /id="install"/);
+  assert.match(app, /Install VEYLO/);
+  assert.match(app, /Free to download · Free to use/);
+  assert.match(app, /href={apkDownloadUrl}/);
+  assert.match(app, /backend\.composio\.dev\/api\/v3\/sl\//);
+  assert.doesNotMatch(app, /₹99|Cashfree|VITE_CASHFREE_PAYMENT_LINK|beginCheckout|id="buy"/i);
+  assert.match(html, /Download the free Android app/);
 });
 
 test('pre-launch email registration has been removed', () => {
@@ -21,19 +23,11 @@ test('pre-launch email registration has been removed', () => {
   assert.doesNotMatch(app, /I agree to receive one email when VEYLO launches/);
 });
 
-test('checkout redirects only to a configured hosted Cashfree payment link', () => {
-  assert.match(app, /VITE_CASHFREE_PAYMENT_LINK/);
-  assert.match(app, /window\.location\.assign\(cashfreePaymentLink\)/);
-  assert.match(app, /if \(!cashfreePaymentLink\)/);
-  assert.match(app, /UPI checkout is not active yet/);
-  assert.match(workflow, /VITE_CASHFREE_PAYMENT_LINK: \$\{\{ secrets\.CASHFREE_PAYMENT_LINK \}\}/);
-  assert.doesNotMatch(app, /cashfree_secret|app_secret|api_secret|client_secret/i);
-});
-
-test('checkout clearly states that payment is inactive until setup is complete', () => {
-  assert.match(app, /Checkout is not active yet\. No payment is collected/);
-  assert.match(app, /verified and the Android release is ready/);
-  assert.match(app, /UPI-only Cashfree checkout/);
+test('footer shows the requested VEYLO and after.pxel contacts', () => {
+  assert.match(app, /mailto:v1eylo2@gmail\.com/);
+  assert.match(app, /mailto:after\.pxel@gmail\.com/);
+  assert.match(app, /Built by team after\.pxel/);
+  assert.match(app, /Need a project\? We build websites and launch apps/);
 });
 
 test('all seven Growth journey features remain on the page', () => {
