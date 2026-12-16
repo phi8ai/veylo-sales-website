@@ -13,7 +13,9 @@ test('sales page offers a free Android APK install', () => {
   assert.match(app, /Free to download · Free to use/);
   assert.equal((app.match(/href={apkDownloadUrl}/g) || []).length, 3);
   assert.doesNotMatch(app, /goTo\('install'\)/);
-  assert.match(app, /backend\.composio\.dev\/api\/v3\/sl\//);
+  assert.match(app, /const apkDownloadUrl = '\.\/VEYLO\.apk'/);
+  assert.match(workflow, /Add VEYLO APK to website files/);
+  assert.match(workflow, /public\/VEYLO\.apk/);
   assert.doesNotMatch(app, /₹99|Cashfree|VITE_CASHFREE_PAYMENT_LINK|beginCheckout|id="buy"/i);
   assert.match(html, /Download the free Android app/);
 });
