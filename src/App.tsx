@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import './prelaunch.css';
 
-const apkDownloadUrl = '/VEYLO.apk';
+const apkDownloadUrl = './VEYLO.apk';
 
 const features = [
   { icon: Footprints, number: '01', title: 'Move with purpose', description: 'Record runs, map routes and share story-ready cards with your distance, time, pace and route.' },
