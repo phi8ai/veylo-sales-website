@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import './prelaunch.css';
 
-const apkDownloadUrl = 'https://backend.composio.dev/api/v3/sl/-J91l_EfTi';
+const apkDownloadUrl = 'https://backend.composio.dev/api/v3/sl/ublgsHXjzF';
 
 const features = [
   { icon: Footprints, number: '01', title: 'Move with purpose', description: 'Record runs, map routes and share story-ready cards with your distance, time, pace and route.' },
@@ -57,7 +57,7 @@ function App() {
           <button onClick={() => goTo('walkthrough')}>Walkthrough</button>
           <button onClick={() => goTo('faq')}>FAQ</button>
         </nav>
-        <button className="pl-nav-cta" onClick={() => goTo('install')}>Install VEYLO <ArrowUpRight size={16} /></button>
+        <a className="pl-nav-cta" href={apkDownloadUrl} download="VEYLO.apk">Install VEYLO <ArrowUpRight size={16} /></a>
         <button className="pl-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(v => !v)}>
           {menuOpen ? <X /> : <Menu />}
         </button>
@@ -69,7 +69,7 @@ function App() {
           <h1>Become better.<br /><em>Every day.</em></h1>
           <p className="pl-lede">One place for movement, focus, habits and the small decisions that move you forward.</p>
           <div className="pl-hero-actions">
-            <button className="pl-button pl-button-primary" onClick={() => goTo('install')}>Install VEYLO — Free <ArrowRight size={18} /></button>
+            <a className="pl-button pl-button-primary" href={apkDownloadUrl} download="VEYLO.apk">Install VEYLO — Free <ArrowRight size={18} /></a>
             <button className="pl-button pl-button-quiet" onClick={() => goTo('features')}>Explore VEYLO <ArrowDown size={16} /></button>
           </div>
           <div className="pl-proof"><span><Check size={15} /> Free to use</span><i /><span><LockKeyhole size={14} /> Android APK</span></div>

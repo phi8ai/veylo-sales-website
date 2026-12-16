@@ -11,7 +11,8 @@ test('sales page offers a free Android APK install', () => {
   assert.match(app, /id="install"/);
   assert.match(app, /Install VEYLO/);
   assert.match(app, /Free to download · Free to use/);
-  assert.match(app, /href={apkDownloadUrl}/);
+  assert.equal((app.match(/href={apkDownloadUrl}/g) || []).length, 3);
+  assert.doesNotMatch(app, /goTo\('install'\)/);
   assert.match(app, /backend\.composio\.dev\/api\/v3\/sl\//);
   assert.doesNotMatch(app, /₹99|Cashfree|VITE_CASHFREE_PAYMENT_LINK|beginCheckout|id="buy"/i);
   assert.match(html, /Download the free Android app/);
